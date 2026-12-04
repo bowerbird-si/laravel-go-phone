@@ -2,8 +2,8 @@
 # `kit upgrade` updates [kit]; the rest is yours. Reference: the kit's README.
 
 [kit]
-version = "0.1.1"
-commit = "38eaecb09aa87f0e5e4f616ef1d477c17272f4a5"
+version = "0.1.5"
+commit = "96499e6ff770c461a56267f63a3ee2c73a530305"
 
 [package]
 name = "laravel-go-phone"
@@ -13,6 +13,7 @@ kind = "port"
 description = "Phone number parsing, validation, formatting and model storage for Laravel for Go."
 laravel = true
 maintenance = "active"          # active | maintenance | unmaintained
+status = "alpha"
 security_sensitive = false
 trust_line = false              # the maintainers' decision; shows the trust line in the README
 used_in_bowerbird = false       # true only when Bowerbird runs it
