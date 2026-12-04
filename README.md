@@ -48,14 +48,19 @@ Follows [propaganistas/laravel-phone](https://github.com/Propaganistas/Laravel-P
 
 | Parity level | Abilities | Covered | Diverged | Planned | PHP fixtures | Last verified |
 | --- | --- | --- | --- | --- | --- | --- |
-| partial | 51 | 0 | 0 | 51 | 90 | 2026-12-04 |
+| partial | 51 | 21 | 7 | 23 | 90 | 2026-12-04 |
 
 Every ability is listed in [`parity.toml`](parity.toml), with the tests that cover it or the reason it differs.
 <!-- /kit:parity -->
 
 ## Differences from PHP
 
-None yet. Every deliberate difference is listed here, with its reason.
+- `WithLeniency` returns a new value. The original keeps its country hints and mode.
+- The parsed libphonenumber object is private. Parse the `RFC3966` output with libphonenumber if you need that object, including its extension.
+- JSON always represents E.164 as a string, including the leading plus sign. PHP's `JSON_NUMERIC_CHECK` flag can turn it into a number.
+- Go text encoding stores the E.164 string. Decode that text or JSON to restore a number.
+- Add application behavior with ordinary functions. Go method sets are fixed at compile time.
+- Use `New` to construct a value and `FormatNumber` to format raw text in one call.
 
 ## Installation and configuration
 
@@ -70,7 +75,7 @@ See the [guide](docs/index.md).
 <!-- /kit:compatibility -->
 
 <!-- kit:counts -->
-6 tests · 90 PHP fixtures (counted by `kit readme`)
+7 tests · 90 PHP fixtures (counted by `kit readme`)
 <!-- /kit:counts -->
 
 ## Contributing

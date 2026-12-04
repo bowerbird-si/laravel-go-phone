@@ -21,170 +21,204 @@ verified = 2026-12-04
 [[ability]]
 id = "number.construct"
 upstream = "PhoneNumber::__construct()"
-status = "planned"
+status = "covered"
 core = true
+tests = ["conformance_test.go::TestPHPCore/construct-international", "conformance_test.go::TestPHPCore/construct-country-string", "conformance_test.go::TestPHPCore/construct-country-list", "conformance_test.go::TestPHPCore/construct-country-null"]
 
 [[ability]]
 id = "number.country"
 upstream = "PhoneNumber::getCountry()"
-status = "planned"
+status = "covered"
 core = true
+tests = ["conformance_test.go::TestPHPCore/country-international-overrides-hint", "conformance_test.go::TestPHPCore/country-first-possible-ca", "conformance_test.go::TestPHPCore/country-first-possible-us", "conformance_test.go::TestPHPCore/country-ignores-unknown-and-duplicates", "conformance_test.go::TestPHPCore/country-nongeographic", "conformance_test.go::TestPHPCore/country-unknown-nanpa", "conformance_test.go::TestPHPCore/country-shared-calling-code-canada", "conformance_test.go::TestPHPCore/country-shared-calling-code-vatican", "conformance_test.go::TestPHPCore/country-missing-hints"]
 
 [[ability]]
 id = "number.is-of-country"
 upstream = "PhoneNumber::isOfCountry()"
-status = "planned"
+status = "covered"
 core = true
+tests = ["conformance_test.go::TestPHPCore/country-membership-reparses", "conformance_test.go::TestPHPCore/country-membership-reparses-lenient", "conformance_test.go::TestPHPCore/country-membership-international", "conformance_test.go::TestPHPCore/country-membership-nongeographic"]
 
 [[ability]]
 id = "number.valid-country"
 upstream = "PhoneNumber::isValidCountry()"
-status = "planned"
+status = "covered"
 core = false
+tests = ["conformance_test.go::TestPHPCore/country-supported-be", "conformance_test.go::TestPHPCore/country-supported-be-lowercase", "conformance_test.go::TestPHPCore/country-supported-xk", "conformance_test.go::TestPHPCore/country-supported-aq", "conformance_test.go::TestPHPCore/country-supported-001", "conformance_test.go::TestPHPCore/country-supported-zz"]
 
 [[ability]]
 id = "number.type"
 upstream = "PhoneNumber::getType()"
-status = "planned"
+status = "covered"
 core = false
+tests = ["conformance_test.go::TestPHPCore/type-belgian-mobile", "conformance_test.go::TestPHPCore/type-belgian-fixed", "conformance_test.go::TestPHPCore/type-nanpa-ambiguous", "conformance_test.go::TestPHPCore/type-unknown-parseable", "conformance_test.go::TestPHPCore/type-parse-error"]
 
 [[ability]]
 id = "number.is-of-type"
 upstream = "PhoneNumber::isOfType()"
-status = "planned"
+status = "covered"
 core = false
+tests = ["conformance_test.go::TestPHPCore/type-ambiguous-matches-mobile", "conformance_test.go::TestPHPCore/type-ambiguous-matches-fixed", "conformance_test.go::TestPHPCore/type-ambiguous-does-not-widen"]
 
 [[ability]]
 id = "number.normalize-type"
 upstream = "PhoneNumber::normalizeType()"
-status = "planned"
+status = "covered"
 core = false
+tests = ["conformance_test.go::TestPHPCore/type-normalize-voip", "conformance_test.go::TestPHPCore/type-normalize-emergency", "conformance_test.go::TestPHPCore/type-normalize-short-code", "conformance_test.go::TestPHPCore/type-normalize-standard-rate", "conformance_test.go::TestPHPCore/type-normalize-invalid"]
 
 [[ability]]
 id = "number.format"
 upstream = "PhoneNumber::format()"
-status = "planned"
+status = "covered"
 core = false
+tests = ["conformance_test.go::TestPHPCore/format-case-insensitive", "conformance_test.go::TestPHPCore/format-invalid-name"]
 
 [[ability]]
 id = "number.format-international"
 upstream = "PhoneNumber::formatInternational()"
-status = "planned"
+status = "covered"
 core = false
+tests = ["conformance_test.go::TestPHPCore/format-international-extension"]
 
 [[ability]]
 id = "number.format-national"
 upstream = "PhoneNumber::formatNational()"
-status = "planned"
+status = "covered"
 core = true
+tests = ["conformance_test.go::TestPHPCore/format-national-extension"]
 
 [[ability]]
 id = "number.format-e164"
 upstream = "PhoneNumber::formatE164()"
-status = "planned"
+status = "covered"
 core = true
+tests = ["conformance_test.go::TestPHPCore/format-e164-extension", "conformance_test.go::TestPHPCore/format-italian-leading-zero", "conformance_test.go::TestPHPCore/format-russian-toll-free", "conformance_test.go::TestPHPCore/format-lithuanian-toll-free", "conformance_test.go::TestPHPCore/format-belarusian-toll-free", "conformance_test.go::TestPHPCore/format-arabic-digits", "conformance_test.go::TestPHPCore/format-vanity-number", "conformance_test.go::TestPHPCore/format-parseable-not-strictly-valid", "conformance_test.go::TestPHPCore/format-missing-country", "conformance_test.go::TestPHPCore/format-local-wrong-country"]
 
 [[ability]]
 id = "number.format-rfc3966"
 upstream = "PhoneNumber::formatRFC3966()"
-status = "planned"
+status = "covered"
 core = false
+tests = ["conformance_test.go::TestPHPCore/format-rfc3966-extension"]
 
 [[ability]]
 id = "number.normalize-format"
 upstream = "PhoneNumber::normalizeFormat()"
-status = "planned"
+status = "covered"
 core = false
+tests = ["conformance_test.go::TestPHPCore/format-rfc3966-name", "conformance_test.go::TestPHPCore/format-unknown-name"]
 
 [[ability]]
 id = "number.format-from-country"
 upstream = "PhoneNumber::formatForCountry()"
-status = "planned"
+status = "covered"
 core = false
+tests = ["conformance_test.go::TestPHPCore/dial-from-belgium", "conformance_test.go::TestPHPCore/dial-from-lowercase-country", "conformance_test.go::TestPHPCore/dial-nanpa-shared-code", "conformance_test.go::TestPHPCore/dial-multiple-idd-prefixes", "conformance_test.go::TestPHPCore/dial-from-invalid-country"]
 
 [[ability]]
 id = "number.format-mobile-dialing"
 upstream = "PhoneNumber::formatForMobileDialingInCountry()"
-status = "planned"
+status = "covered"
 core = false
+tests = ["conformance_test.go::TestPHPCore/dial-mobile-plain-default", "conformance_test.go::TestPHPCore/dial-mobile-formatted", "conformance_test.go::TestPHPCore/dial-mobile-carrier-required", "conformance_test.go::TestPHPCore/dial-mobile-domestic-mx", "conformance_test.go::TestPHPCore/dial-mobile-domestic-cl", "conformance_test.go::TestPHPCore/dial-mobile-domestic-uz", "conformance_test.go::TestPHPCore/dial-mobile-invalid-origin"]
 
 [[ability]]
 id = "number.valid"
 upstream = "PhoneNumber::isValid()"
-status = "planned"
+status = "covered"
 core = true
+tests = ["conformance_test.go::TestPHPCore/valid-overrides-hint", "conformance_test.go::TestPHPCore/valid-nongeographic", "conformance_test.go::TestPHPCore/valid-invalid-empty", "conformance_test.go::TestPHPCore/valid-parseable-invalid", "conformance_test.go::TestPHPCore/valid-possible-no-region", "conformance_test.go::TestPHPCore/valid-possible-local-only", "conformance_test.go::TestPHPCore/valid-false-in-strict-mode"]
 
 [[ability]]
 id = "number.lenient"
 upstream = "PhoneNumber::lenient()"
-status = "planned"
+status = "diverged"
 core = true
+reason = "WithLeniency returns a value copy so changing the mode cannot modify another caller's number."
+tests = ["conformance_test.go::TestPHPCore/lenient-on", "conformance_test.go::TestPHPCore/lenient-off"]
 
 [[ability]]
 id = "number.equals"
 upstream = "PhoneNumber::equals()"
-status = "planned"
+status = "covered"
 core = false
+tests = ["conformance_test.go::TestPHPCore/equals-different-spelling", "conformance_test.go::TestPHPCore/equals-ignores-extension", "conformance_test.go::TestPHPCore/equals-unparseable"]
 
 [[ability]]
 id = "number.not-equals"
 upstream = "PhoneNumber::notEquals()"
-status = "planned"
+status = "covered"
 core = false
+tests = ["conformance_test.go::TestPHPCore/not-equals-unparseable", "conformance_test.go::TestPHPCore/not-equals-different-number"]
 
 [[ability]]
 id = "number.raw"
 upstream = "PhoneNumber::getRawNumber()"
-status = "planned"
+status = "covered"
 core = false
+tests = ["conformance_test.go::TestPHPCore/raw-exact-whitespace"]
 
 [[ability]]
 id = "number.libphone-object"
 upstream = "PhoneNumber::toLibPhoneObject()"
-status = "planned"
+status = "diverged"
 core = false
+reason = "The parsed libphonenumber object is private to keep the Go API independent of its backend. Parsing the RFC 3966 output with libphonenumber recovers the calling code, national number and extension."
+tests = ["conformance_test.go::TestPHPCore/parsed-leading-zero-extension"]
 
 [[ability]]
 id = "number.to-json"
 upstream = "PhoneNumber::toJson()"
-status = "planned"
+status = "diverged"
 core = false
+reason = "Go always emits a JSON string so the E.164 plus sign is preserved. PHP supports JSON_NUMERIC_CHECK, which converts the value to a number."
+tests = ["conformance_test.go::TestPHPCore/json-canonical-string", "conformance_test.go::TestPHPCore/json-numeric-option"]
 
 [[ability]]
 id = "number.json-serialize"
 upstream = "PhoneNumber::jsonSerialize()"
-status = "planned"
+status = "covered"
 core = false
+tests = ["conformance_test.go::TestPHPCore/json-scalar-e164"]
 
 [[ability]]
 id = "number.serialize"
 upstream = "PhoneNumber::__serialize()"
-status = "planned"
+status = "diverged"
 core = false
+reason = "Go text encoding stores the E.164 string. PHP's serialized object format is specific to PHP."
+tests = ["conformance_test.go::TestPHPCore/serialize-canonical-payload"]
 
 [[ability]]
 id = "number.unserialize"
 upstream = "PhoneNumber::__unserialize()"
-status = "planned"
+status = "diverged"
 core = false
+reason = "Go restores a number from standard text or JSON encoding. PHP's serialized object format is specific to PHP."
+tests = ["conformance_test.go::TestPHPCore/unserialize-canonical-payload"]
 
 [[ability]]
 id = "number.display"
 upstream = "PhoneNumber::__toString()"
-status = "planned"
+status = "covered"
 core = false
+tests = ["conformance_test.go::TestPHPCore/display-canonical", "conformance_test.go::TestPHPCore/display-raw-on-parse-error"]
 
 [[ability]]
 id = "number.macros"
 upstream = "PhoneNumber::macro()"
-status = "planned"
+status = "diverged"
 core = false
+reason = "Go has compile-time method sets. Use an ordinary function to add application behavior."
 
 [[ability]]
 id = "helper.phone"
 upstream = "phone()"
-status = "planned"
+status = "diverged"
 core = false
+reason = "New and FormatNumber are separate Go functions with distinct return types. PHP selects the return type with an optional format argument."
+tests = ["conformance_test.go::TestPHPCore/helper-create", "conformance_test.go::TestPHPCore/helper-format"]
 
 [[ability]]
 id = "rule.data"
