@@ -10,12 +10,12 @@ license = "MIT"
 url = "https://github.com/Propaganistas/Laravel-Phone"
 
 [fixtures]
-count = 90
-source = "github.com/bowerbird-si/laravel-rust-phone@22ee2e352bc25c1f3773a711b547128c8eb2b0b6:conformance/fixtures"
+count = 166
+source = "github.com/bowerbird-si/laravel-rust-phone@5798bec3617d0c0194029f9bba218fe04b69d1bb:conformance/fixtures"
 path = "testdata/conformance"
 
 [parity]
-level = "partial"
+level = "full"
 verified = 2026-12-04
 
 [[ability]]
@@ -223,137 +223,172 @@ tests = ["conformance_test.go::TestPHPCore/helper-create", "conformance_test.go:
 [[ability]]
 id = "rule.data"
 upstream = "Rules\\Phone::setData()"
-status = "planned"
+status = "diverged"
 core = false
+reason = "A non-string dependent country produces a validation failure. PHP throws a TypeError for an array-valued country."
+tests = ["adapter_conformance_test.go::TestPHPAdapter/rule-implicit-field", "adapter_conformance_test.go::TestPHPAdapter/rule-implicit-field-null", "adapter_conformance_test.go::TestPHPAdapter/rule-implicit-field-scalar", "adapter_conformance_test.go::TestPHPAdapter/rule-malformed-country-array", "adapter_conformance_test.go::TestPHPAdapter/rule-nested-implicit-field", "adapter_conformance_test.go::TestPHPAdapter/rule-array-implicit-field"]
 
 [[ability]]
 id = "rule.validate"
 upstream = "Rules\\Phone::validate()"
-status = "planned"
+status = "diverged"
 core = true
+reason = "Inputs must be strings. Laravel for Go skips explicit null on a non-implicit rule, so compose the phone rule with Laravel's presence rules when necessary."
+tests = ["adapter_conformance_test.go::TestPHPAdapter/rule-valid-international", "adapter_conformance_test.go::TestPHPAdapter/rule-national-without-country", "adapter_conformance_test.go::TestPHPAdapter/rule-invalid-number", "adapter_conformance_test.go::TestPHPAdapter/rule-numeric-phone", "adapter_conformance_test.go::TestPHPAdapter/rule-array-phone", "adapter_conformance_test.go::TestPHPAdapter/rule-nullable", "adapter_conformance_test.go::TestPHPAdapter/rule-required-if"]
 
 [[ability]]
 id = "rule.country"
 upstream = "Rules\\Phone::country()"
-status = "planned"
+status = "covered"
 core = false
+tests = ["adapter_conformance_test.go::TestPHPAdapter/rule-explicit-country", "adapter_conformance_test.go::TestPHPAdapter/rule-explicit-disallows-other-international"]
 
 [[ability]]
 id = "rule.country-field"
 upstream = "Rules\\Phone::countryField()"
-status = "planned"
+status = "covered"
 core = false
+tests = ["adapter_conformance_test.go::TestPHPAdapter/rule-country-field-overrides-implicit", "adapter_conformance_test.go::TestPHPAdapter/rule-country-field-first", "adapter_conformance_test.go::TestPHPAdapter/rule-array-explicit-root-field"]
 
 [[ability]]
 id = "rule.type"
 upstream = "Rules\\Phone::type()"
-status = "planned"
+status = "covered"
 core = false
+tests = ["adapter_conformance_test.go::TestPHPAdapter/rule-type-allow-mobile", "adapter_conformance_test.go::TestPHPAdapter/rule-type-reject-fixed"]
 
 [[ability]]
 id = "rule.not-type"
 upstream = "Rules\\Phone::notType()"
-status = "planned"
+status = "covered"
 core = false
+tests = ["adapter_conformance_test.go::TestPHPAdapter/rule-type-block-mobile", "adapter_conformance_test.go::TestPHPAdapter/rule-type-conflicting"]
 
 [[ability]]
 id = "rule.mobile"
 upstream = "Rules\\Phone::mobile()"
-status = "planned"
+status = "covered"
 core = false
+tests = ["adapter_conformance_test.go::TestPHPAdapter/rule-mobile-ambiguous"]
 
 [[ability]]
 id = "rule.fixed-line"
 upstream = "Rules\\Phone::fixed_line()"
-status = "planned"
+status = "covered"
 core = false
+tests = ["adapter_conformance_test.go::TestPHPAdapter/rule-fixed-ambiguous"]
 
 [[ability]]
 id = "rule.lenient"
 upstream = "Rules\\Phone::lenient()"
-status = "planned"
+status = "covered"
 core = false
+tests = ["adapter_conformance_test.go::TestPHPAdapter/rule-possible-length"]
 
 [[ability]]
 id = "rule.international"
 upstream = "Rules\\Phone::international()"
-status = "planned"
+status = "covered"
 core = false
+tests = ["adapter_conformance_test.go::TestPHPAdapter/rule-international-outside-country-list", "adapter_conformance_test.go::TestPHPAdapter/rule-international-keeps-local-hints"]
 
 [[ability]]
 id = "rule.parameters"
 upstream = "Rules\\Phone::setParameters()"
-status = "planned"
+status = "diverged"
 core = false
+reason = "Use typed builder methods, with field paths distinct from literal countries. Go does not reinterpret options based on a collision with request input keys."
+tests = ["adapter_conformance_test.go::TestPHPAdapter/rule-parameters-country-key-wins", "adapter_conformance_test.go::TestPHPAdapter/rule-parameters-null-key-wins", "adapter_conformance_test.go::TestPHPAdapter/rule-parameters-type-wins", "adapter_conformance_test.go::TestPHPAdapter/rule-parameters-last-field-wins", "adapter_conformance_test.go::TestPHPAdapter/rule-parameters-country-cannot-set-flag", "adapter_conformance_test.go::TestPHPAdapter/rule-parameters-lenient-case-insensitive", "adapter_conformance_test.go::TestPHPAdapter/rule-parameters-case-insensitive-block", "adapter_conformance_test.go::TestPHPAdapter/rule-parameters-ignores-unknown"]
 
 [[ability]]
 id = "rule.default-country"
 upstream = "Rules\\Phone::setDefaultCountry()"
-status = "planned"
+status = "diverged"
 core = false
+reason = "Defaults are configured on an immutable rule value instead of being process-wide mutable state."
+tests = ["adapter_conformance_test.go::TestPHPAdapter/rule-default-country-missing", "adapter_conformance_test.go::TestPHPAdapter/rule-default-country-local", "adapter_conformance_test.go::TestPHPAdapter/rule-explicit-overrides-default", "adapter_conformance_test.go::TestPHPAdapter/rule-default-country-combines-with-field"]
 
 [[ability]]
 id = "rule.alias"
 upstream = "phone validation alias"
-status = "planned"
+status = "diverged"
 core = false
+reason = "Attach a typed rule with Laravel for Go's rule.Field. It does not evaluate PHP rule strings."
+tests = ["adapter_conformance_test.go::TestPHPAdapter/rule-alias-with-wildcard", "adapter_conformance_test.go::TestPHPAdapter/rule-alias-with-region"]
 
 [[ability]]
 id = "rule.factory"
 upstream = "Rule::phone()"
-status = "planned"
+status = "covered"
 core = true
+tests = ["adapter_conformance_test.go::TestPHPAdapter/rule-typed-factory"]
 
 [[ability]]
 id = "rule.translation"
 upstream = "validation.phone message"
-status = "planned"
+status = "diverged"
 core = false
+reason = "Pass the application's localized message through Laravel for Go's rule.Message wrapper instead of looking it up in PHP's translator."
+tests = ["adapter_conformance_test.go::TestPHPAdapter/rule-translated-message"]
 
 [[ability]]
 id = "provider.discovery"
 upstream = "PhoneServiceProvider registration"
-status = "planned"
+status = "diverged"
 core = false
+reason = "Use the typed rule directly in the form. It does not need Composer discovery or registration with a validator factory."
 
 [[ability]]
 id = "cast.country-hints"
 upstream = "PhoneNumberCast::getPossibleCountries()"
-status = "planned"
+status = "diverged"
 core = false
+reason = "Go model code passes ordered literal hints and sibling country field values explicitly. SQL scanner fields do not have access to other columns."
+tests = ["adapter_conformance_test.go::TestPHPAdapter/cast-hints-field-overrides-literal", "adapter_conformance_test.go::TestPHPAdapter/cast-hints-prefix-before-implicit"]
 
 [[ability]]
 id = "cast.e164.get"
 upstream = "E164PhoneNumberCast::get()"
-status = "planned"
+status = "diverged"
 core = false
+reason = "The stored text 0 is rejected as malformed. PHP treats it as an absent value."
+tests = ["adapter_conformance_test.go::TestPHPAdapter/cast-e164-reads-international", "adapter_conformance_test.go::TestPHPAdapter/cast-e164-reads-spaced-text", "adapter_conformance_test.go::TestPHPAdapter/cast-e164-reads-parseable-invalid", "adapter_conformance_test.go::TestPHPAdapter/cast-e164-rejects-unknown-region", "adapter_conformance_test.go::TestPHPAdapter/cast-e164-rejects-local-text", "adapter_conformance_test.go::TestPHPAdapter/cast-e164-reads-null", "adapter_conformance_test.go::TestPHPAdapter/cast-e164-reads-empty", "adapter_conformance_test.go::TestPHPAdapter/cast-e164-reads-zero"]
 
 [[ability]]
 id = "cast.e164.set"
 upstream = "E164PhoneNumberCast::set()"
-status = "planned"
+status = "diverged"
 core = true
+reason = "The write rejects malformed or regionless values so that every stored phone can be read back. PHP accepts some parseable regionless writes and treats 0 as absent."
+tests = ["adapter_conformance_test.go::TestPHPAdapter/cast-e164-writes-implicit-country", "adapter_conformance_test.go::TestPHPAdapter/cast-e164-writes-explicit-country", "adapter_conformance_test.go::TestPHPAdapter/cast-e164-writes-phone-object", "adapter_conformance_test.go::TestPHPAdapter/cast-e164-writes-international", "adapter_conformance_test.go::TestPHPAdapter/cast-e164-writes-unknown-region", "adapter_conformance_test.go::TestPHPAdapter/cast-e164-rejects-missing-country", "adapter_conformance_test.go::TestPHPAdapter/cast-e164-writes-null", "adapter_conformance_test.go::TestPHPAdapter/cast-e164-writes-zero"]
 
 [[ability]]
 id = "cast.e164.serialize"
 upstream = "E164PhoneNumberCast::serialize()"
-status = "planned"
+status = "covered"
 core = false
+tests = ["adapter_conformance_test.go::TestPHPAdapter/cast-e164-serializes-canonical", "adapter_conformance_test.go::TestPHPAdapter/cast-e164-serializes-null"]
 
 [[ability]]
 id = "cast.raw.get"
 upstream = "RawPhoneNumberCast::get()"
-status = "planned"
+status = "diverged"
 core = false
+reason = "Model code resolves the text with supplied hints after scanning. The stored text 0 raises a conversion error instead of becoming absent."
+tests = ["adapter_conformance_test.go::TestPHPAdapter/cast-raw-reads-implicit-country", "adapter_conformance_test.go::TestPHPAdapter/cast-raw-reads-explicit-country", "adapter_conformance_test.go::TestPHPAdapter/cast-raw-reads-international-without-country", "adapter_conformance_test.go::TestPHPAdapter/cast-raw-rejects-missing-country", "adapter_conformance_test.go::TestPHPAdapter/cast-raw-reads-null", "adapter_conformance_test.go::TestPHPAdapter/cast-raw-reads-empty", "adapter_conformance_test.go::TestPHPAdapter/cast-raw-reads-zero"]
 
 [[ability]]
 id = "cast.raw.set"
 upstream = "RawPhoneNumberCast::set()"
-status = "planned"
+status = "diverged"
 core = false
+reason = "A nil raw field writes SQL NULL. PHP's raw setter coerces null into empty text."
+tests = ["adapter_conformance_test.go::TestPHPAdapter/cast-raw-writes-original-text", "adapter_conformance_test.go::TestPHPAdapter/cast-raw-writes-phone-object", "adapter_conformance_test.go::TestPHPAdapter/cast-raw-writes-null", "adapter_conformance_test.go::TestPHPAdapter/cast-raw-writes-zero"]
 
 [[ability]]
 id = "cast.raw.serialize"
 upstream = "RawPhoneNumberCast::serialize()"
-status = "planned"
+status = "diverged"
 core = false
+reason = "Go marshals the stored raw string or a nil pointer as-is. PHP's raw cast first resolves a phone and treats empty and 0 as absent."
+tests = ["adapter_conformance_test.go::TestPHPAdapter/cast-raw-serializes-original", "adapter_conformance_test.go::TestPHPAdapter/cast-raw-serializes-null"]

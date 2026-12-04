@@ -48,7 +48,7 @@ Follows [propaganistas/laravel-phone](https://github.com/Propaganistas/Laravel-P
 
 | Parity level | Abilities | Covered | Diverged | Planned | PHP fixtures | Last verified |
 | --- | --- | --- | --- | --- | --- | --- |
-| partial | 51 | 21 | 7 | 23 | 90 | 2026-12-04 |
+| full | 51 | 31 | 20 | 0 | 166 | 2026-12-04 |
 
 Every ability is listed in [`parity.toml`](parity.toml), with the tests that cover it or the reason it differs.
 <!-- /kit:parity -->
@@ -61,6 +61,21 @@ Every ability is listed in [`parity.toml`](parity.toml), with the tests that cov
 - Go text encoding stores the E.164 string. Decode that text or JSON to restore a number.
 - Add application behavior with ordinary functions. Go method sets are fixed at compile time.
 - Use `New` to construct a value and `FormatNumber` to format raw text in one call.
+
+
+Validation:
+
+- Attach a typed rule directly with `rule.Field`. Use the builder for countries and number types, and `DefaultCountries` for defaults on an individual rule.
+- The rule requires string values. Laravel skips null for a non-implicit rule, and a non-string dependent country produces a normal field failure. [Laravel Phone issue #284](https://github.com/Propaganistas/Laravel-Phone/issues/284)
+- Use `rule.Message` for a localized message. The application supplies the translation.
+- `RootCountryField` reads an explicit path from request data. Use `CountryField` for paths relative to a nested form. [Laravel for Go issue #429](https://github.com/laravel/go-framework/issues/429)
+
+Model storage:
+
+- Pass country hints and values from sibling columns explicitly. A raw field resolves its number after the row is read.
+- E.164 model writes require a detectable region. This prevents a write that would fail on a subsequent read.
+- The stored text `"0"` is malformed for E.164 and fails raw number conversion. A raw field can still store and serialize that text.
+- A nil raw field writes SQL NULL and serializes as JSON null. Empty raw text stays a string in storage and JSON.
 
 ## Installation and configuration
 
@@ -75,7 +90,7 @@ See the [guide](docs/index.md).
 <!-- /kit:compatibility -->
 
 <!-- kit:counts -->
-13 tests · 90 PHP fixtures (counted by `kit readme`)
+14 tests · 166 PHP fixtures (counted by `kit readme`)
 <!-- /kit:counts -->
 
 ## Contributing

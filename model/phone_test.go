@@ -116,6 +116,11 @@ func TestCastConversions(t *testing.T) {
 	if err := canonical.Scan(""); err != nil || !canonical.IsZero() {
 		t.Fatalf("legacy empty text scan = %v, %v", canonical, err)
 	}
+	national := phone.New("1234567890", "US").WithLeniency(true)
+	if _, err := phonemodel.AsE164(national); !errors.Is(err, phonemodel.ErrUnknownRegion) {
+		t.Fatalf("lenient national hint allowed a write that cannot be read back: %v", err)
+	}
+
 	if _, err := phonemodel.Raw("0").Number("BE"); !errors.Is(err, phone.ErrUnparseable) {
 		t.Fatalf("zero text was not treated as a number: %v", err)
 	}

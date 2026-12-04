@@ -35,7 +35,11 @@ func NewE164(raw string, countries ...string) (E164, error) {
 	if raw == "" {
 		return E164{}, nil
 	}
-	return AsE164(phone.New(raw, countries...))
+	parsed, err := phone.Parse(raw, countries...)
+	if err != nil {
+		return E164{}, err
+	}
+	return AsE164(parsed)
 }
 
 // AsE164 converts an existing number for model storage. A stored value must
@@ -44,12 +48,14 @@ func AsE164(n phone.Number) (E164, error) {
 	if n.IsZero() {
 		return E164{}, nil
 	}
-	if n.Country() == "" {
-		return E164{}, ErrUnknownRegion
-	}
-	// A selected region with a failed final parse cannot be stored.
-	if _, err := n.E164(); err != nil {
+	canonical, err := n.E164()
+	if err != nil {
 		return E164{}, err
+	}
+	// A lenient national hint can be present without an independently
+	// detectable region on the E.164 value that will be read back.
+	if phone.New(canonical).Country() == "" {
+		return E164{}, ErrUnknownRegion
 	}
 	return E164{number: n}, nil
 }
@@ -74,6 +80,9 @@ func (e *E164) Scan(value any) error {
 		return ErrInvalidStorageValue
 	}
 	parsed, err := NewE164(text)
+	if errors.Is(err, phone.ErrUnparseable) {
+		return ErrUnknownRegion
+	}
 	if err != nil {
 		return err
 	}
