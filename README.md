@@ -71,11 +71,11 @@ See the [guide](docs/index.md).
 <!-- kit:compatibility -->
 | Module | Framework | Go |
 | --- | --- | --- |
-| `github.com/bowerbird-si/laravel-go-phone` | none | 1.27 |
+| `github.com/bowerbird-si/laravel-go-phone` | `go.laravel.com` v0.2.0 | 1.27 |
 <!-- /kit:compatibility -->
 
 <!-- kit:counts -->
-7 tests · 90 PHP fixtures (counted by `kit readme`)
+13 tests · 90 PHP fixtures (counted by `kit readme`)
 <!-- /kit:counts -->
 
 ## Contributing
