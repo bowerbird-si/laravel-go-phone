@@ -1,0 +1,325 @@
+# The PHP parity contract for this port. Format: the kit's parity/README.md.
+# Validate with `scripts/kit parity validate`; the README's parity table is generated from it.
+schema = 1
+
+[upstream]
+package = "propaganistas/laravel-phone"
+version = "6.1.0"
+commit = "7433d79ea4b1f7cd07e752ba9c0fce3ac2898362"     # the full commit SHA of that release
+license = "MIT"
+url = "https://github.com/Propaganistas/Laravel-Phone"
+
+[fixtures]
+count = 90
+source = "github.com/bowerbird-si/laravel-rust-phone@22ee2e352bc25c1f3773a711b547128c8eb2b0b6:conformance/fixtures"
+path = "testdata/conformance"
+
+[parity]
+level = "partial"
+verified = 2026-12-04
+
+[[ability]]
+id = "number.construct"
+upstream = "PhoneNumber::__construct()"
+status = "planned"
+core = true
+
+[[ability]]
+id = "number.country"
+upstream = "PhoneNumber::getCountry()"
+status = "planned"
+core = true
+
+[[ability]]
+id = "number.is-of-country"
+upstream = "PhoneNumber::isOfCountry()"
+status = "planned"
+core = true
+
+[[ability]]
+id = "number.valid-country"
+upstream = "PhoneNumber::isValidCountry()"
+status = "planned"
+core = false
+
+[[ability]]
+id = "number.type"
+upstream = "PhoneNumber::getType()"
+status = "planned"
+core = false
+
+[[ability]]
+id = "number.is-of-type"
+upstream = "PhoneNumber::isOfType()"
+status = "planned"
+core = false
+
+[[ability]]
+id = "number.normalize-type"
+upstream = "PhoneNumber::normalizeType()"
+status = "planned"
+core = false
+
+[[ability]]
+id = "number.format"
+upstream = "PhoneNumber::format()"
+status = "planned"
+core = false
+
+[[ability]]
+id = "number.format-international"
+upstream = "PhoneNumber::formatInternational()"
+status = "planned"
+core = false
+
+[[ability]]
+id = "number.format-national"
+upstream = "PhoneNumber::formatNational()"
+status = "planned"
+core = true
+
+[[ability]]
+id = "number.format-e164"
+upstream = "PhoneNumber::formatE164()"
+status = "planned"
+core = true
+
+[[ability]]
+id = "number.format-rfc3966"
+upstream = "PhoneNumber::formatRFC3966()"
+status = "planned"
+core = false
+
+[[ability]]
+id = "number.normalize-format"
+upstream = "PhoneNumber::normalizeFormat()"
+status = "planned"
+core = false
+
+[[ability]]
+id = "number.format-from-country"
+upstream = "PhoneNumber::formatForCountry()"
+status = "planned"
+core = false
+
+[[ability]]
+id = "number.format-mobile-dialing"
+upstream = "PhoneNumber::formatForMobileDialingInCountry()"
+status = "planned"
+core = false
+
+[[ability]]
+id = "number.valid"
+upstream = "PhoneNumber::isValid()"
+status = "planned"
+core = true
+
+[[ability]]
+id = "number.lenient"
+upstream = "PhoneNumber::lenient()"
+status = "planned"
+core = true
+
+[[ability]]
+id = "number.equals"
+upstream = "PhoneNumber::equals()"
+status = "planned"
+core = false
+
+[[ability]]
+id = "number.not-equals"
+upstream = "PhoneNumber::notEquals()"
+status = "planned"
+core = false
+
+[[ability]]
+id = "number.raw"
+upstream = "PhoneNumber::getRawNumber()"
+status = "planned"
+core = false
+
+[[ability]]
+id = "number.libphone-object"
+upstream = "PhoneNumber::toLibPhoneObject()"
+status = "planned"
+core = false
+
+[[ability]]
+id = "number.to-json"
+upstream = "PhoneNumber::toJson()"
+status = "planned"
+core = false
+
+[[ability]]
+id = "number.json-serialize"
+upstream = "PhoneNumber::jsonSerialize()"
+status = "planned"
+core = false
+
+[[ability]]
+id = "number.serialize"
+upstream = "PhoneNumber::__serialize()"
+status = "planned"
+core = false
+
+[[ability]]
+id = "number.unserialize"
+upstream = "PhoneNumber::__unserialize()"
+status = "planned"
+core = false
+
+[[ability]]
+id = "number.display"
+upstream = "PhoneNumber::__toString()"
+status = "planned"
+core = false
+
+[[ability]]
+id = "number.macros"
+upstream = "PhoneNumber::macro()"
+status = "planned"
+core = false
+
+[[ability]]
+id = "helper.phone"
+upstream = "phone()"
+status = "planned"
+core = false
+
+[[ability]]
+id = "rule.data"
+upstream = "Rules\\Phone::setData()"
+status = "planned"
+core = false
+
+[[ability]]
+id = "rule.validate"
+upstream = "Rules\\Phone::validate()"
+status = "planned"
+core = true
+
+[[ability]]
+id = "rule.country"
+upstream = "Rules\\Phone::country()"
+status = "planned"
+core = false
+
+[[ability]]
+id = "rule.country-field"
+upstream = "Rules\\Phone::countryField()"
+status = "planned"
+core = false
+
+[[ability]]
+id = "rule.type"
+upstream = "Rules\\Phone::type()"
+status = "planned"
+core = false
+
+[[ability]]
+id = "rule.not-type"
+upstream = "Rules\\Phone::notType()"
+status = "planned"
+core = false
+
+[[ability]]
+id = "rule.mobile"
+upstream = "Rules\\Phone::mobile()"
+status = "planned"
+core = false
+
+[[ability]]
+id = "rule.fixed-line"
+upstream = "Rules\\Phone::fixed_line()"
+status = "planned"
+core = false
+
+[[ability]]
+id = "rule.lenient"
+upstream = "Rules\\Phone::lenient()"
+status = "planned"
+core = false
+
+[[ability]]
+id = "rule.international"
+upstream = "Rules\\Phone::international()"
+status = "planned"
+core = false
+
+[[ability]]
+id = "rule.parameters"
+upstream = "Rules\\Phone::setParameters()"
+status = "planned"
+core = false
+
+[[ability]]
+id = "rule.default-country"
+upstream = "Rules\\Phone::setDefaultCountry()"
+status = "planned"
+core = false
+
+[[ability]]
+id = "rule.alias"
+upstream = "phone validation alias"
+status = "planned"
+core = false
+
+[[ability]]
+id = "rule.factory"
+upstream = "Rule::phone()"
+status = "planned"
+core = true
+
+[[ability]]
+id = "rule.translation"
+upstream = "validation.phone message"
+status = "planned"
+core = false
+
+[[ability]]
+id = "provider.discovery"
+upstream = "PhoneServiceProvider registration"
+status = "planned"
+core = false
+
+[[ability]]
+id = "cast.country-hints"
+upstream = "PhoneNumberCast::getPossibleCountries()"
+status = "planned"
+core = false
+
+[[ability]]
+id = "cast.e164.get"
+upstream = "E164PhoneNumberCast::get()"
+status = "planned"
+core = false
+
+[[ability]]
+id = "cast.e164.set"
+upstream = "E164PhoneNumberCast::set()"
+status = "planned"
+core = true
+
+[[ability]]
+id = "cast.e164.serialize"
+upstream = "E164PhoneNumberCast::serialize()"
+status = "planned"
+core = false
+
+[[ability]]
+id = "cast.raw.get"
+upstream = "RawPhoneNumberCast::get()"
+status = "planned"
+core = false
+
+[[ability]]
+id = "cast.raw.set"
+upstream = "RawPhoneNumberCast::set()"
+status = "planned"
+core = false
+
+[[ability]]
+id = "cast.raw.serialize"
+upstream = "RawPhoneNumberCast::serialize()"
+status = "planned"
+core = false
