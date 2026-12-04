@@ -1,5 +1,7 @@
 # Getting started
 
+Use Laravel Go Phone to parse numbers, validate form input and store either E.164 or the original text on a model.
+
 ```sh
 go get github.com/bowerbird-si/laravel-go-phone
 ```
