@@ -6,8 +6,12 @@ import (
 	"github.com/bowerbird-si/laravel-go-phone"
 )
 
-// The quick start: the README shows this example, and CI runs it.
 func Example() {
-	fmt.Println(phone.Version != "")
-	// Output: true
+	number, err := phone.Parse("0470 12 34 56", "BE")
+	if err != nil {
+		fmt.Println(err)
+		return
+	}
+	fmt.Println(number)
+	// Output: +32470123456
 }
