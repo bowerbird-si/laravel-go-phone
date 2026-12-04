@@ -10,7 +10,7 @@ Phone number parsing, validation, formatting and model storage for Laravel for G
 
 Uses libphonenumber to check numbering-plan rules, format numbers for display and store phone numbers as E.164 or original text. The Go port follows [propaganistas/laravel-phone](https://github.com/Propaganistas/Laravel-Phone).
 
-**Status:** in development, not released yet.
+**Status:** alpha.
 
 ## Quick start
 
