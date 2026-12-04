@@ -8,8 +8,7 @@
 
 Phone number parsing, validation, formatting and model storage for Laravel for Go.
 
-A port of [propaganistas/laravel-phone](https://github.com/Propaganistas/Laravel-Phone) to Laravel for Go. It aims to produce the same
-output as the PHP package, and is tested against fixtures that PHP itself generates.
+Uses libphonenumber to check numbering-plan rules, format numbers for display and store phone numbers as E.164 or original text. The Go port follows [propaganistas/laravel-phone](https://github.com/Propaganistas/Laravel-Phone).
 
 **Status:** in development, not released yet.
 
@@ -39,7 +38,35 @@ func Example() {
 }
 ```
 
-The same code is in [`example_test.go`](example_test.go); CI compiles it, and runs it when it has an `// Output:` line.
+Use the Laravel rule to validate a mobile number with a sibling country field.
+
+```go
+package phonevalidation_test
+
+import (
+	"context"
+	"fmt"
+
+	phonevalidation "github.com/bowerbird-si/laravel-go-phone/validation"
+	"go.laravel.com/validation"
+	"go.laravel.com/validation/rule"
+)
+
+func Example() {
+	form := struct {
+		Phone   string `json:"phone"`
+		Country string `json:"phone_country"`
+	}{Phone: "0470 12 34 56", Country: "BE"}
+
+	errs, err := validation.Validate(context.Background(), &form,
+		rule.Field(&form.Phone, rule.Required, phonevalidation.Rule().Mobile()),
+	)
+	fmt.Println(len(errs), err)
+	// Output: 0 <nil>
+}
+```
+
+CI runs both examples. See [getting started](docs/getting-started.md) for model storage and country hints.
 
 ## PHP parity
 
@@ -62,15 +89,14 @@ Every ability is listed in [`parity.toml`](parity.toml), with the tests that cov
 - Add application behavior with ordinary functions. Go method sets are fixed at compile time.
 - Use `New` to construct a value and `FormatNumber` to format raw text in one call.
 
-
-Validation:
+### Validation
 
 - Attach a typed rule directly with `rule.Field`. Use the builder for countries and number types, and `DefaultCountries` for defaults on an individual rule.
 - The rule requires string values. Laravel skips null for a non-implicit rule, and a non-string dependent country produces a normal field failure. [Laravel Phone issue #284](https://github.com/Propaganistas/Laravel-Phone/issues/284)
 - Use `rule.Message` for a localized message. The application supplies the translation.
 - `RootCountryField` reads an explicit path from request data. Use `CountryField` for paths relative to a nested form. [Laravel for Go issue #429](https://github.com/laravel/go-framework/issues/429)
 
-Model storage:
+### Model storage
 
 - Pass country hints and values from sibling columns explicitly. A raw field resolves its number after the row is read.
 - E.164 model writes require a detectable region. This prevents a write that would fail on a subsequent read.
@@ -79,7 +105,7 @@ Model storage:
 
 ## Installation and configuration
 
-See the [guide](docs/index.md).
+Install the module with `go get github.com/bowerbird-si/laravel-go-phone`. The [guide](docs/index.md) shows rule options and model field types.
 
 ## Compatibility
 
@@ -90,7 +116,7 @@ See the [guide](docs/index.md).
 <!-- /kit:compatibility -->
 
 <!-- kit:counts -->
-14 tests · 166 PHP fixtures (counted by `kit readme`)
+16 tests · 166 PHP fixtures (counted by `kit readme`)
 <!-- /kit:counts -->
 
 ## Contributing
@@ -102,7 +128,7 @@ sure, open an issue first.
 
 ## Credits
 
-Based on [propaganistas/laravel-phone](https://github.com/Propaganistas/Laravel-Phone). Its licence notice is in [NOTICE](NOTICE).
+Based on [propaganistas/laravel-phone](https://github.com/Propaganistas/Laravel-Phone). Its licence notice is in [NOTICE](NOTICE). Number parsing and metadata come from [nyaruka/phonenumbers](https://github.com/nyaruka/phonenumbers).
 
 ## Status and licence
 
