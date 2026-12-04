@@ -1,0 +1,69 @@
+tagline = "From a local phone number to a consistent E.164 value"
+
+lead = "Accept numbers in the formats people use locally. With a Belgian country hint, `0470 12 34 56` becomes `+32470123456` for storage and lookup."
+
+[[feature]]
+title = "Parse and format"
+text = "Use `phone.Parse` with country hints for national input. Format the result as E.164, international, national or an RFC 3966 telephone URI."
+
+[[feature]]
+title = "Validate Laravel forms"
+text = "Attach `phonevalidation.Rule()` with `rule.Field` and restrict the country or number type. The rule can read a sibling field such as `phone_country`."
+
+[[feature]]
+title = "Store phone numbers on models"
+text = "Use `phonemodel.E164` to store canonical text and scan it back into a parsed number. Use `phonemodel.Raw` to keep the text as entered."
+
+[[example]]
+title = "Convert a Belgian number to E.164"
+text = "Pass `BE` as the country hint for the national number."
+lang = "go"
+code = """
+package phone_test
+
+import (
+	"fmt"
+
+	"github.com/bowerbird-si/laravel-go-phone"
+)
+
+func Example() {
+	number, err := phone.Parse("0470 12 34 56", "BE")
+	if err != nil {
+		fmt.Println(err)
+		return
+	}
+	fmt.Println(number)
+	// Output: +32470123456
+}
+"""
+
+[[example]]
+title = "Validate a mobile number in a form"
+text = "The rule reads `phone_country` next to `phone` and checks that the number is mobile."
+lang = "go"
+code = """
+package phonevalidation_test
+
+import (
+	"context"
+	"fmt"
+
+	phonevalidation "github.com/bowerbird-si/laravel-go-phone/validation"
+	"go.laravel.com/validation"
+	"go.laravel.com/validation/rule"
+)
+
+func Example() {
+	form := struct {
+		Phone   string `json:"phone"`
+		Country string `json:"phone_country"`
+	}{Phone: "0470 12 34 56", Country: "BE"}
+
+	errs, err := validation.Validate(context.Background(), &form,
+		rule.Field(&form.Phone, rule.Required, phonevalidation.Rule().Mobile()),
+	)
+	fmt.Println(len(errs), err)
+	// Output: 0 <nil>
+}
+"""
