@@ -114,13 +114,16 @@ func (r PhoneRule) Validate(_ context.Context, field validation.Field) error {
 	if len(hints) == 0 {
 		hints = r.defaults
 	}
+	hints = slices.DeleteFunc(slices.Clone(hints), func(country string) bool {
+		return country == "" || country == "0"
+	})
 	if value := r.countryValue(field); value != nil {
 		country, ok := asString(value)
 		if !ok {
 			// A malformed country is a field failure (Laravel-Phone #284).
 			return field.Fail(DefaultMessage)
 		}
-		if country != "" {
+		if country != "" && country != "0" {
 			hints = append([]string{country}, hints...)
 		}
 	}
@@ -134,9 +137,6 @@ func (r PhoneRule) Validate(_ context.Context, field validation.Field) error {
 			types = r.blocked
 		}
 		match, err := n.IsType(types...)
-		if errors.Is(err, phone.ErrInvalidType) {
-			return err
-		}
 		if err != nil || match == blocked {
 			return field.Fail(DefaultMessage)
 		}

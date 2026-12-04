@@ -152,3 +152,29 @@ func TestSerializationAndDisplay(t *testing.T) {
 		t.Fatalf("empty explicit number JSON error = %v", err)
 	}
 }
+
+func TestNotEqualIsFalseForEquivalentNumbers(t *testing.T) {
+	n := phone.New("+32470123456")
+	if n.NotEqual(phone.New("0470 12 34 56", "BE")) {
+		t.Fatal("NotEqual reported distinct numbers for identical E.164 values")
+	}
+}
+
+func TestParserDifferencesFromPHP(t *testing.T) {
+	// PHP 6.1.0 rejects Devanagari digits. The Go backend accepts them.
+	n, err := phone.Parse("+३२४७०१२३४५६")
+	if err != nil || n.Country() != "BE" || !n.Valid() || n.String() != "+32470123456" {
+		t.Fatalf("normalized Devanagari input = %v, %v", n, err)
+	}
+
+	// PHP accepts this 102-character input. The Go backend checks the byte
+	// length before trimming, so the 270 bytes of padding exceed its limit.
+	input := "+32470123456" + strings.Repeat("　", 90)
+	n = phone.New(input)
+	if n.Country() != "" || n.Valid() || n.Raw() != input {
+		t.Fatal("overlong input should remain raw without a resolved region")
+	}
+	if _, err := n.E164(); !errors.Is(err, phone.ErrUnparseable) {
+		t.Fatalf("overlong input error = %v", err)
+	}
+}

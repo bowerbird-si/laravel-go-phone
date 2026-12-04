@@ -21,9 +21,10 @@ verified = 2026-12-04
 [[ability]]
 id = "number.construct"
 upstream = "PhoneNumber::__construct()"
-status = "covered"
+status = "diverged"
+reason = "The shared Go parser accepts more Unicode decimal digits and measures the maximum input length in bytes. PHP rejects the Devanagari example and accepts a padded input that exceeds the Go byte limit. This also affects region detection, validation and formatting of these inputs."
 core = true
-tests = ["conformance_test.go::TestPHPCore/construct-international", "conformance_test.go::TestPHPCore/construct-country-string", "conformance_test.go::TestPHPCore/construct-country-list", "conformance_test.go::TestPHPCore/construct-country-null"]
+tests = ["phone_test.go::TestParserDifferencesFromPHP", "conformance_test.go::TestPHPCore/construct-international", "conformance_test.go::TestPHPCore/construct-country-string", "conformance_test.go::TestPHPCore/construct-country-list", "conformance_test.go::TestPHPCore/construct-country-null"]
 
 [[ability]]
 id = "number.country"
@@ -150,7 +151,7 @@ id = "number.not-equals"
 upstream = "PhoneNumber::notEquals()"
 status = "covered"
 core = false
-tests = ["conformance_test.go::TestPHPCore/not-equals-unparseable", "conformance_test.go::TestPHPCore/not-equals-different-number"]
+tests = ["phone_test.go::TestNotEqualIsFalseForEquivalentNumbers", "conformance_test.go::TestPHPCore/not-equals-unparseable", "conformance_test.go::TestPHPCore/not-equals-different-number"]
 
 [[ability]]
 id = "number.raw"
@@ -241,21 +242,21 @@ id = "rule.country"
 upstream = "Rules\\Phone::country()"
 status = "covered"
 core = false
-tests = ["adapter_conformance_test.go::TestPHPAdapter/rule-explicit-country", "adapter_conformance_test.go::TestPHPAdapter/rule-explicit-disallows-other-international"]
+tests = ["validation/phone_test.go::TestPhoneRule/empty explicit hint", "adapter_conformance_test.go::TestPHPAdapter/rule-explicit-country", "adapter_conformance_test.go::TestPHPAdapter/rule-explicit-disallows-other-international"]
 
 [[ability]]
 id = "rule.country-field"
 upstream = "Rules\\Phone::countryField()"
 status = "covered"
 core = false
-tests = ["adapter_conformance_test.go::TestPHPAdapter/rule-country-field-overrides-implicit", "adapter_conformance_test.go::TestPHPAdapter/rule-country-field-first", "adapter_conformance_test.go::TestPHPAdapter/rule-array-explicit-root-field"]
+tests = ["validation/phone_test.go::TestPhoneRule/country field comes first", "adapter_conformance_test.go::TestPHPAdapter/rule-country-field-overrides-implicit", "adapter_conformance_test.go::TestPHPAdapter/rule-country-field-first", "adapter_conformance_test.go::TestPHPAdapter/rule-array-explicit-root-field"]
 
 [[ability]]
 id = "rule.type"
 upstream = "Rules\\Phone::type()"
 status = "covered"
 core = false
-tests = ["adapter_conformance_test.go::TestPHPAdapter/rule-type-allow-mobile", "adapter_conformance_test.go::TestPHPAdapter/rule-type-reject-fixed"]
+tests = ["validation/phone_test.go::TestPhoneRule/unsupported type is a field failure", "adapter_conformance_test.go::TestPHPAdapter/rule-type-allow-mobile", "adapter_conformance_test.go::TestPHPAdapter/rule-type-reject-fixed"]
 
 [[ability]]
 id = "rule.not-type"

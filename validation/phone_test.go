@@ -21,7 +21,12 @@ func TestPhoneRule(t *testing.T) {
 	}{
 		{name: "default region", phone: "0470123456", rule: defaults},
 		{name: "explicit overrides default", phone: "0470123456", rule: defaults.Country("GB"), wantError: true},
-		{name: "country field comes first", phone: "0612345678", country: "fr", rule: defaults.Country("NL").Mobile()},
+		{name: "country field comes first", phone: "06 12 34 56 78", country: "fr", rule: defaults.Country("DE").Mobile()},
+		{name: "configured hint resolves fixed line", phone: "06 12 34 56 78", rule: defaults.Country("DE").Mobile(), wantError: true},
+		{name: "empty explicit hint", phone: "+32470123456", rule: defaults.Country("")},
+		{name: "zero sibling hint", phone: "+32470123456", country: "0", rule: phonevalidation.Rule()},
+		{name: "zero hint cannot restore defaults", phone: "0470123456", rule: defaults.Country("0"), wantError: true},
+		{name: "unsupported type is a field failure", phone: "+32470123456", rule: defaults.Type("nonsense"), wantError: true},
 		{name: "international allowlist", phone: "+442079460958", rule: defaults, wantError: true},
 		{name: "international bypass", phone: "+442079460958", rule: defaults.International()},
 		{name: "international mode uses national hint", phone: "0470123456", rule: defaults.International()},

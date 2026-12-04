@@ -73,12 +73,14 @@ Follows [propaganistas/laravel-phone](https://github.com/Propaganistas/Laravel-P
 
 | Parity level | Abilities | Covered | Diverged | Planned | PHP fixtures | Last verified |
 | --- | --- | --- | --- | --- | --- | --- |
-| full | 51 | 31 | 20 | 0 | 166 | 2026-12-04 |
+| full | 51 | 30 | 21 | 0 | 166 | 2026-12-04 |
 
 Every ability is listed in [`parity.toml`](parity.toml), with the tests that cover it or the reason it differs.
 <!-- /kit:parity -->
 
 ## Differences from PHP
+
+- The parser accepts additional Unicode decimal digits, such as Devanagari. Its 250-byte input limit can reject long, multibyte-padded text accepted by PHP. These rules also apply when detecting a region, validating, or formatting.
 
 - `WithLeniency` returns a new value. The original keeps its country hints and mode.
 - The parsed libphonenumber object is private. Parse the `RFC3966` output with libphonenumber if you need that object, including its extension.
@@ -114,7 +116,7 @@ Install the module with `go get github.com/bowerbird-si/laravel-go-phone`. The [
 <!-- /kit:compatibility -->
 
 <!-- kit:counts -->
-16 tests · 166 PHP fixtures (counted by `kit readme`)
+18 tests · 166 PHP fixtures (counted by `kit readme`)
 <!-- /kit:counts -->
 
 ## Contributing

@@ -84,4 +84,4 @@ return model.Create(ctx, &contact)
 
 `Phone.Number()` returns the parsed value. `Raw.Number(contact.Country)` resolves the raw text with the supplied country after the row is read. Check the raw pointer for nil before resolving it.
 
-A zero `E164` or nil `*Raw` writes SQL NULL and encodes as JSON null. An `E164` write requires a region so that the resulting value can be read back. The constructor returns `ErrUnknownRegion` if it cannot resolve one. The validation rule checks numbering-plan validity before you construct a model field. Use the raw field when retaining spaces, punctuation or a leading zero matters.
+A zero `E164` or nil `*Raw` writes SQL NULL and encodes as JSON null. An `E164` write requires a region so that the resulting value can be read back. The constructor returns `phone.ErrUnparseable` for text it cannot parse, including a national number without a usable hint. It returns `ErrUnknownRegion` when a parseable value lacks a detectable region in E.164 form. The validation rule checks numbering-plan validity before you construct a model field. Use the raw field when retaining spaces, punctuation or a leading zero matters.
