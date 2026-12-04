@@ -1,4 +1,4 @@
-// Package phone is the laravel-go-phone module. Phone number parsing, validation, formatting and model storage for Laravel for Go.
+// Package phone is the Go port of propaganistas/laravel-phone for phone number parsing, validation, formatting and model storage.
 //
 // It is a port of propaganistas/laravel-phone (https://github.com/Propaganistas/Laravel-Phone) to Laravel for Go.
 package phone
