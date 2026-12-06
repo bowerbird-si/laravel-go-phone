@@ -1,8 +1,8 @@
 # Laravel Go Phone
 
-Parse, validate, format and store phone numbers in Go and Laravel for Go, following [propaganistas/laravel-phone](https://github.com/Propaganistas/Laravel-Phone) 6.1.0 across 166 PHP-generated fixtures.
+Parse, validate, format, and store phone numbers in Go and Laravel for Go with E.164 normalization.
 
-Import the root `phone` package for framework-free parsing and formatting, `/validation` (`phonevalidation`) for Laravel form validation rules, and `/model` (`phonemodel`) for SQL and JSON model fields.
+Port of [propaganistas/laravel-phone](https://github.com/Propaganistas/Laravel-Phone) 6.1.0 across 166 PHP-generated fixtures. Import the root `phone` package for framework-free parsing and formatting, `/validation` (`phonevalidation`) for Laravel form validation rules, and `/model` (`phonemodel`) for SQL and JSON model fields.
 
 ## Start
 
