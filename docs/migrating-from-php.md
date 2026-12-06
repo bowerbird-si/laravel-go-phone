@@ -2,6 +2,22 @@
 
 Map Laravel Phone’s number helpers, validation rules and Eloquent casts to their Laravel for Go equivalents.
 
+## Side-by-side example
+
+PHP (`propaganistas/laravel-phone`):
+
+```php
+$e164 = phone('0470 12 34 56', 'BE')->formatE164();
+$request->validate(['phone' => 'required|phone:BE,NL,mobile']);
+```
+
+Go (`laravel-go-phone`):
+
+```go
+e164, err := phone.FormatNumber("0470 12 34 56", phone.E164, "BE")
+check := phonevalidation.Rule().Countries("BE", "NL").Mobile()
+```
+
 ## Numbers
 
 | PHP | Go |
@@ -62,3 +78,9 @@ Go composes typed rules directly. Laravel supplies field data when it calls `Val
 Pass country hints in priority order when constructing or resolving a model value. Pass a model's country field explicitly when a national number depends on it. A known region is required when writing E.164 so a subsequent read succeeds. A nil raw field stays NULL, and the text `"0"` stays text.
 
 Every upstream ability and its status is listed in the [coverage matrix](https://github.com/bowerbird-si/laravel-go-phone/blob/main/parity.toml).
+
+## Next steps
+
+- Review parsing, formatting, and dialing rules in [Parsing and formatting](parsing-and-formatting.md).
+- Configure form rules and SQL/JSON fields in [Validation and models](validation-and-models.md).
+- Copy tested examples from the [Cookbook](cookbook.md) or check [Troubleshooting](troubleshooting.md).
