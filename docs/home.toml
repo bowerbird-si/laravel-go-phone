@@ -2,6 +2,8 @@ tagline = "From a local phone number to a consistent E.164 value"
 
 lead = "Accept numbers in the formats people use locally. With a Belgian country hint, `0470 12 34 56` becomes `+32470123456` for storage and lookup."
 
+install = "go get github.com/bowerbird-si/laravel-go-phone"
+
 [[feature]]
 title = "Parse and format"
 text = "Use `phone.Parse` with country hints for national input. Format the result as E.164, international, national or an RFC 3966 telephone URI."
