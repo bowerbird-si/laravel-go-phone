@@ -116,7 +116,7 @@ Install the module with `go get github.com/bowerbird-si/laravel-go-phone`. The [
 <!-- /kit:compatibility -->
 
 <!-- kit:counts -->
-18 tests · 166 PHP fixtures (counted by `kit readme`)
+22 tests · 166 PHP fixtures (counted by `kit readme`)
 <!-- /kit:counts -->
 
 ## Contributing

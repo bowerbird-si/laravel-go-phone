@@ -1,71 +1,78 @@
 # Getting started
 
-Use Laravel Go Phone to parse numbers, validate form input and store either E.164 or the original text on a model.
+Install `laravel-go-phone`, normalize a national phone number into E.164, validate a Laravel for Go form field and store canonical or raw text on a model.
 
 ```sh
 go get github.com/bowerbird-si/laravel-go-phone
 ```
 
-| Import suffix | Package | Use |
+| Import path | Package alias | Purpose |
 | --- | --- | --- |
-| Root | `phone` | Parse, check and format numbers |
-| `/validation` | `phonevalidation` | Validate a Laravel for Go form field |
-| `/model` | `phonemodel` | Store raw text or E.164 on a model |
+| `github.com/bowerbird-si/laravel-go-phone` | `phone` | Parse, classify, compare and format numbers (no framework dependency) |
+| `github.com/bowerbird-si/laravel-go-phone/validation` | `phonevalidation` | Typed validation rule for Laravel for Go forms |
+| `github.com/bowerbird-si/laravel-go-phone/model` | `phonemodel` | SQL (`Scanner`/`Valuer`) and JSON model fields for E.164 and raw text |
 
-## Parse and format
+## Parse and format your first number
 
-Pass country hints for national input. The first matching hint is used. A number with an international calling code that can be parsed independently takes precedence.
-
-```go
-n := phone.New("0470 12 34 56", "BE")
-n.Valid()         // true
-n.Country()       // "BE"
-n.International() // "+32 470 12 34 56", nil
-n.National()      // "0470 12 34 56", nil
-n.String()       // "+32470123456"
-```
-
-Use `phone.Parse` when you need a parse error immediately. `New` keeps the original text so `String` can display it even when formatting fails. A parseable international number can still fail `Valid`. `WithLeniency(true)` returns a new value that checks possible lengths. A successful check confirms a numbering-plan pattern or possible length. Assignment and reachability require separate verification.
-
-An empty country means the region could not be determined. Global services such as `+800` numbers can have region `001`.
-
-## Validate a field
+Pass one or more ISO 3166-1 alpha-2 country hints when parsing national input. Numbers that already include an international calling code (such as `+32 470 12 34 56`) parse independently ahead of your hints:
 
 ```go
-form := struct {
-	Phone   string `json:"phone"`
-	Country string `json:"phone_country"`
-}{Phone: "0470 12 34 56", Country: "BE"}
+package phone_test
 
-errs, err := validation.Validate(ctx, &form,
-	rule.Field(&form.Phone, rule.Required, phonevalidation.Rule().Mobile()),
+import (
+	"fmt"
+
+	"github.com/bowerbird-si/laravel-go-phone"
 )
+
+func Example() {
+	number, err := phone.Parse("0470 12 34 56", "BE")
+	if err != nil {
+		fmt.Println(err)
+		return
+	}
+	fmt.Println(number)
+	// Output: +32470123456
+}
 ```
 
-`errs` contains field failures. `err` contains errors that abort validation, such as a rule configured with both allowed and blocked types.
+Use `phone.New(raw, countries...)` when you want to retain the original text even if parsing fails (`number.String()` falls back to `number.Raw()`). Use `phone.Parse(raw, countries...)` when you want a parse error immediately.
 
-A nonempty sibling `phone_country` provides the first hint. `Country` supplies additional hints, or `DefaultCountries` supplies them when the rule has no explicit countries. These countries also act as an allowlist. Add `International()` to accept a valid international number outside that list while keeping the hints for national input.
+Parsing and numbering-plan validation are separate checks: a parseable international number can still return `false` from `number.Valid()`. Call `number.Valid()` (or validate with `phonevalidation.Rule()`) before accepting user input.
 
-Use `Type`, `NotType`, `Mobile` or `FixedLine` to restrict the number type. `FixedLine` and `Mobile` both match numbers whose plan cannot distinguish the two. `Lenient()` uses the possible-length check and keeps your country and type restrictions. Wrap the rule with `rule.Message(check, message)` to use an application-supplied message. Laravel skips a missing, blank or null value unless a required or other implicit rule applies.
+## Validate a Laravel for Go form field
 
-### Nested forms
-
-Define the rule on the nested struct. Laravel then resolves each item's country within that item.
+Attach `phonevalidation.Rule()` with `rule.Field`. By default it reads a sibling `phone_country` field on the same struct before falling back to configured hints:
 
 ```go
-type ContactInput struct {
-	Phone   string `json:"phone"`
-	Country string `json:"phone_country"`
-}
+package phonevalidation_test
 
-func (c *ContactInput) Rules() validation.Rules {
-	return validation.For(c, rule.Field(&c.Phone, phonevalidation.Rule()))
+import (
+	"context"
+	"fmt"
+
+	phonevalidation "github.com/bowerbird-si/laravel-go-phone/validation"
+	"go.laravel.com/validation"
+	"go.laravel.com/validation/rule"
+)
+
+func Example() {
+	form := struct {
+		Phone   string `json:"phone"`
+		Country string `json:"phone_country"`
+	}{Phone: "0470 12 34 56", Country: "BE"}
+
+	errs, err := validation.Validate(context.Background(), &form,
+		rule.Field(&form.Phone, rule.Required, phonevalidation.Rule().Mobile()),
+	)
+	fmt.Println(len(errs), err)
+	// Output: 0 <nil>
 }
 ```
-
-Use `CountryField("dialing_country")` for another field on that form. Use `RootCountryField("account.country")` for a path from the request root. When validating a struct directly, pass any already-bound root country to the rule explicitly. Laravel provides a relative accessor for bound fields. [Laravel for Go issue #429](https://github.com/laravel/go-framework/issues/429)
 
 ## Store numbers on a model
+
+Use `phonemodel.E164` for normalized lookups and `*phonemodel.Raw` when you need to preserve spaces, punctuation or leading zeros alongside a country column:
 
 ```go
 type Contact struct {
@@ -81,9 +88,11 @@ if err != nil {
 }
 raw := phonemodel.Raw(form.Phone)
 contact := Contact{Phone: canonical, Raw: &raw, Country: form.Country}
-return model.Create(ctx, &contact)
 ```
 
-`Phone.Number()` returns the parsed value. `Raw.Number(contact.Country)` resolves the raw text with the supplied country after the row is read. Check the raw pointer for nil before resolving it.
+## Next steps
 
-A zero `E164` or nil `*Raw` writes SQL NULL and encodes as JSON null. An `E164` write requires a region so that the resulting value can be read back. The constructor returns `phone.ErrUnparseable` for text it cannot parse, including a national number without a usable hint. It returns `ErrUnknownRegion` when a parseable value lacks a detectable region in E.164 form. The validation rule checks numbering-plan validity before you construct a model field. Use the raw field when retaining spaces, punctuation or a leading zero matters.
+- Learn all formatting, classification, equality and marshaling rules in [Parsing and formatting](parsing-and-formatting.md).
+- Configure country fields, nested forms, allowlists/blocklists and SQL/JSON model storage in [Validation and models](validation-and-models.md).
+- Copy tested examples from the [Cookbook](cookbook.md).
+- Look up sentinel errors and edge cases in [Troubleshooting](troubleshooting.md).
