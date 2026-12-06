@@ -119,6 +119,14 @@ Install the module with `go get github.com/bowerbird-si/laravel-go-phone`. The [
 22 tests · 166 PHP fixtures (counted by `kit readme`)
 <!-- /kit:counts -->
 
+<!-- kit:related -->
+## Related packages
+
+- [`laravel-rust-phone`](https://github.com/bowerbird-si/laravel-rust-phone) ([docs](https://oss.bowerbird.si/phone/)): the Rust version of this package.
+- [`laravel-go-countries`](https://github.com/bowerbird-si/laravel-go-countries): ISO country codes, calling codes and flags for phone selectors.
+- [`laravel-go-disposable-domains`](https://github.com/bowerbird-si/laravel-go-disposable-domains): block disposable email domains alongside phone checks on signup.
+<!-- /kit:related -->
+
 ## Contributing
 
 Issues and pull requests are welcome, of any size: bug reports, failing test cases, docs fixes, new
