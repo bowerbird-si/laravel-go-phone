@@ -7,15 +7,29 @@ Map Laravel Phone’s number helpers, validation rules and Eloquent casts to the
 PHP (`propaganistas/laravel-phone`):
 
 ```php
-$e164 = phone('0470 12 34 56', 'BE')->formatE164();
-$request->validate(['phone' => 'required|phone:BE,NL,mobile']);
+$phone = phone('0470 12 34 56', ['BE']);
+if ($phone->isValid()) {
+    $e164 = $phone->formatE164(); // "+32470123456"
+}
+
+$request->validate([
+    'phone' => ['required', Rule::phone()->country(['BE', 'NL'])->mobile()],
+]);
 ```
 
 Go (`laravel-go-phone`):
 
 ```go
-e164, err := phone.FormatNumber("0470 12 34 56", phone.E164, "BE")
-check := phonevalidation.Rule().Countries("BE", "NL").Mobile()
+number, err := phone.Parse("0470 12 34 56", "BE")
+if err == nil && number.Valid() {
+	e164, _ := number.E164() // "+32470123456"
+	_ = e164
+}
+
+check := phonevalidation.Rule().Country("BE", "NL").Mobile()
+errs, err := validation.Validate(ctx, &form,
+	rule.Field(&form.Phone, rule.Required, check),
+)
 ```
 
 ## Numbers

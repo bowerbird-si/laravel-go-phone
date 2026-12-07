@@ -55,6 +55,16 @@ Constructing and scanning `E164` return different sentinels on malformed input: 
 - **Cause:** The target number cannot be dialed on a mobile device from the specified origin country.
 - **Fix:** Treat `""` as undialable from that origin and fall back to `n.International()`.
 
+### A US or Canadian landline passes `.Mobile()` (or a mobile passes `.FixedLine()`)
+
+- **Cause:** North American and several other numbering plans share ranges between fixed lines and mobiles, so libphonenumber classifies those numbers as `phone.FixedLineOrMobile`. Both `IsType(phone.Mobile)` and `IsType(phone.FixedLine)` match `FixedLineOrMobile`, matching PHP Laravel Phone.
+- **Fix:** Check `lineType, err := n.Type()` directly if you must distinguish `phone.Mobile` from `phone.FixedLineOrMobile`, or verify reachability with SMS/voice delivery rather than prefix tables alone.
+
+### `json.Unmarshal` succeeds on a truncated international number that later fails `Valid()`
+
+- **Cause:** `Number.UnmarshalJSON` and `UnmarshalText` parse the international number without enforcing strict numbering-plan validity, and leave the receiver unchanged only on parse failure.
+- **Fix:** Validate external JSON payloads with `phonevalidation.Rule()` or check `n.Valid()` explicitly after unmarshaling.
+
 ## Next steps
 
 - Review rule builders and model field rules in [Validation and models](validation-and-models.md).

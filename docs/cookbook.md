@@ -127,9 +127,44 @@ uri, _ := support.RFC3966()                             // "tel:+32-2-555-01-99"
 
 `FormatForMobileDialing` returns `"", nil` when a number cannot be dialed on mobile from the given origin country; check `mobileNL == ""` before rendering a `tel:` link.
 
+## Standalone parsing, equality and JSON round-trip
+
+Use the root `phone` package without Laravel for Go to parse numbers, compare them ignoring extensions and round-trip JSON payloads while explicitly checking validity:
+
+```go
+type DirectoryEntry struct {
+	Name  string       `json:"name"`
+	Phone phone.Number `json:"phone"`
+}
+
+primary, err := phone.Parse("0470 12 34 56", "BE")
+if err != nil {
+	return err
+}
+withExt, err := phone.Parse("+32 470 12 34 56 ext. 42")
+if err != nil {
+	return err
+}
+fmt.Println(primary.Equal(withExt)) // true
+
+payload, err := json.Marshal(DirectoryEntry{Name: "Support", Phone: primary})
+if err != nil {
+	return err
+}
+// {"name":"Support","phone":"+32470123456"}
+
+var decoded DirectoryEntry
+if err := json.Unmarshal(payload, &decoded); err != nil {
+	return err
+}
+fmt.Println(decoded.Phone.Valid(), decoded.Phone.String()) // true +32470123456
+```
+
+`UnmarshalJSON` parses without country hints and confirms the string is parseable, not that it matches a strict numbering plan. Call `decoded.Phone.Valid()` when accepting untrusted JSON outside a `phonevalidation.Rule()`.
+
 ## Replace PHP `PhoneNumber::macro` with ordinary Go helpers
 
-Go method sets are fixed at compile time, so express reusable formatting helpers (such as masking a number for support screens) as plain functions taking `phone.Number`:
+Go method sets are fixed at compile time, so express reusable formatting helpers (such as masking a number for support screens or stripping `+` for WhatsApp links) as plain functions taking `phone.Number`:
 
 ```go
 func MaskNumber(n phone.Number) (string, error) {
@@ -141,6 +176,14 @@ func MaskNumber(n phone.Number) (string, error) {
 		return e164, nil
 	}
 	return strings.Repeat("*", len(e164)-4) + e164[len(e164)-4:], nil
+}
+
+func WhatsAppDigits(n phone.Number) (string, error) {
+	e164, err := n.E164()
+	if err != nil {
+		return "", err
+	}
+	return strings.TrimPrefix(e164, "+"), nil
 }
 ```
 

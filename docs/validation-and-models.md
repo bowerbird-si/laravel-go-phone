@@ -51,6 +51,20 @@ errs, err := validation.Validate(ctx, &form,
 - **Conflicting type lists:** setting both an allowlist (`Type`, `Mobile`, `FixedLine`) and a blocklist (`NotType`) aborts validation with `phonevalidation.ErrConflictingTypes`.
 - **Nested forms:** define `Rules() validation.Rules` on the nested item struct so Laravel resolves each element's sibling `phone_country` within that item.
 
+Combine explicit country fields, type exclusions and leniency on a shared rule value—every builder method returns a new immutable `PhoneRule`:
+
+```go
+supportRule := phonevalidation.Rule().
+	DefaultCountries("BE", "NL").
+	CountryField("dialing_country").
+	NotType(phone.VoIP, phone.PremiumRate).
+	Lenient()
+
+errs, err := validation.Validate(ctx, &ticketForm,
+	rule.Field(&ticketForm.Phone, rule.Required, supportRule),
+)
+```
+
 ## Store phone numbers with `phonemodel`
 
 Import `phonemodel "github.com/bowerbird-si/laravel-go-phone/model"`.
@@ -61,6 +75,29 @@ type Contact struct {
 	Phone   phonemodel.E164 `json:"phone"`
 	Raw     *phonemodel.Raw `json:"raw"`
 	Country string          `json:"country"`
+}
+```
+
+Construct `phonemodel.E164` from validated text (`NewE164`) or an existing `phone.Number` (`AsE164`), and resolve a stored `*phonemodel.Raw` back with its sibling country column:
+
+```go
+stored, err := phonemodel.NewE164("0470 12 34 56", "BE")
+if err != nil {
+	return err
+}
+fromNum, err := phonemodel.AsE164(stored.Number())
+if err != nil {
+	return err
+}
+
+raw := phonemodel.Raw("0470 12 34 56")
+contact := Contact{Phone: fromNum, Raw: &raw, Country: "BE"}
+if contact.Raw != nil {
+	resolved, err := contact.Raw.Number(contact.Country)
+	if err != nil {
+		return err
+	}
+	_ = resolved
 }
 ```
 
