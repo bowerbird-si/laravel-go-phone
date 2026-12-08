@@ -75,7 +75,7 @@ Follows [propaganistas/laravel-phone](https://github.com/Propaganistas/Laravel-P
 | --- | --- | --- | --- | --- | --- | --- |
 | full | 51 | 30 | 21 | 0 | 166 | 2026-12-04 |
 
-Every ability is listed in [`parity.toml`](parity.toml), with the tests that cover it or the reason it differs.
+Every ability is listed in [`parity.toml`](https://github.com/bowerbird-si/laravel-go-phone/blob/main/parity.toml), with the tests that cover it or the reason it differs.
 <!-- /kit:parity -->
 
 ## Differences from PHP
