@@ -2,11 +2,11 @@ module github.com/bowerbird-si/laravel-go-phone
 
 go 1.27
 
-toolchain go1.27.4
+toolchain go1.27.5
 
 require (
 	github.com/nyaruka/phonenumbers/v2 v2.1.0
-	go.laravel.com v0.2.0
+	go.laravel.com v0.3.0
 )
 
 require (

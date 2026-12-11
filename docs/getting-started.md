@@ -2,8 +2,10 @@
 
 Install `laravel-go-phone`, normalize a national phone number into E.164, validate a Laravel for Go form field and store canonical or raw text on a model.
 
+The module needs Go 1.27 and `go.laravel.com` v0.3.0.
+
 ```sh
-go get github.com/bowerbird-si/laravel-go-phone
+go get github.com/bowerbird-si/laravel-go-phone@v0.2.0
 ```
 
 | Import path | Package alias | Purpose |

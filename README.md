@@ -13,7 +13,7 @@ Uses libphonenumber to check numbering-plan rules, format numbers for display an
 ## Quick start
 
 ```sh
-go get github.com/bowerbird-si/laravel-go-phone
+go get github.com/bowerbird-si/laravel-go-phone@v0.2.0
 ```
 
 ```go
@@ -105,14 +105,14 @@ Every ability is listed in [`parity.toml`](https://github.com/bowerbird-si/larav
 
 ## Installation and configuration
 
-Install the module with `go get github.com/bowerbird-si/laravel-go-phone`. The [guide](docs/index.md) shows rule options and model field types.
+Install the module with `go get github.com/bowerbird-si/laravel-go-phone@v0.2.0`. The [guide](docs/index.md) shows rule options and model field types.
 
 ## Compatibility
 
 <!-- kit:compatibility -->
 | Module | Framework | Lowest supported | Latest tested | Go |
 | --- | --- | --- | --- | --- |
-| `github.com/bowerbird-si/laravel-go-phone` | `go.laravel.com` v0.2.0 | v0.2.0 | v0.2.0 | 1.27 |
+| `github.com/bowerbird-si/laravel-go-phone` | `go.laravel.com` v0.3.0 | v0.3.0 | v0.3.0 | 1.27 |
 <!-- /kit:compatibility -->
 
 <!-- kit:counts -->
